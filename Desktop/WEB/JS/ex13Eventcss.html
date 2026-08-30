@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 모든 div의 너비 100px 높이 100 px
+            배경색 id값 참고해서 지정 */
+        div{width: 100px; height: 100px;}
+        #redBox{ background-color: red;}
+        #blueBox{ background-color: blue;}
+        #greenBox{ background-color: green;}
+        #grayBox{ background-color: gray;}
+    </style>
+</head>
+<body>
+    <!-- <span id="spanTag">아래 버튼 클릭시, 텍스트를 변경</span>
+    <br>
+    <button>버튼 클릭</button> -->
+    <div id="redBox"></div>
+    <div id="blueBox"></div>
+    <div id="greenBox"></div>
+    <div id="grayBox"></div>
+    <button class="move">이동하기!</button>
+    <button class="radius">둥글게!</button>
+    <script>
+        //DOM구조에서 스타일 제어
+        //요소명.style.속성=값
+        // let spanTag=document.getElementById('spanTag')
+        // //let btn=document.getElementsByTagName('button')
+        // // 태그 선택자 전용 querySelector
+        // let btn=document.querySelector('button')
+        // btn.addEventListener('click',()=>{
+        //     spanTag.style.color='violet'
+        //     spanTag.style.fontSize='30px'
+        //     spanTag.style.fontWeight='900'
+        // })
+
+        //4개의 div요소의 정보를 접근하기 -> 변수에 담기
+        //2개의 버튼요소의 정보를 접근하기 -> 변수에 담기
+        //이동하기 버튼 클릭시 -> div 요소들의 css를 변경
+        //margin,추가(색상변경)
+        let a=document.getElementById('redBox')
+        let b=document.getElementById('blueBox')
+        let c=document.getElementById('greenBox')
+        let d=document.getElementById('grayBox')
+        let movebtn=document.getElementsByClassName('move')[0]
+        let radiusbtn=document.getElementsByClassName('radius')[0]
+         movebtn.addEventListener('click',()=>{
+            a.style.marginLeft='0px' ;b.style.marginLeft='100px' ;
+            c.style.marginLeft='200px' ;d.style.marginLeft='300px' ;
+        console.log('짜잔 변신')
+        })
+        //   radiusbtn.addEventListener('click',()=>{
+        //     a.style.borderTopRightRadius='50px' ;b.style.borderTopRightRadius='50px' ;
+        //     c.style.borderTopRightRadius='50px' ;d.style.borderTopRightRadius='50px' ;
+        //      a.style.borderBottomLeftRadius='50px' ;b.style.borderBottomLeftRadius='50px' ;
+        //     c.style.borderBottomLeftRadius='50px' ;d.style.borderBottomLeftRadius='50px' ;
+        // console.log('모습 변신')
+        // })
+        let divList=document.querySelectorAll('div')
+        console.log(divList)
+        // 배열데이터를 반복처리할 때 초기화는 0
+        for(let i=0;i<divList.length;i++){
+            console.log(divList[i])
+        }
+        radiusbtn.addEventListener('click',()=>{
+            for(let i=0; i<divList.length;i++){divList[i].style.borderTopRightRadius='50%'
+                divList[i].style.borderBottomLeftRadius='50%'
+            }
+        })
+    </script>
+</body>
+</html>

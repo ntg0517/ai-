@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- table태그 : 표 형태의 요소를 만드는 태그
+     border 속성 : 표의 테두리를 적용하는 속성
+    -->
+    <!-- 테이블을 만들겠다 공간 선언 -->
+<table border="1">
+    <!-- 표의 제목 표기 : caption -->
+<caption>메뉴판</caption>
+<!-- 테이블 내 한줄(행)을 생성하는 태그 -->
+<tr>
+
+    <!-- th 태그 : 표 안의 내용 제목 -->
+    <th colspan="2">메뉴</th>
+    <!-- <th>가격</th> -->
+</tr>
+<tr>
+    <!-- td태그 : 줄안에 칸을 만드는 태그 
+     -->
+    <td>아메리카노</td>
+    <td rowspan="2">3500원</td>
+</tr>
+<tr>
+    <td>카페라떼</td>
+    <!-- <td>4000원</td> -->
+</tr>
+<!--  표 병합 처리
+  rowspan : 위 , 아래를 병합(행병합)
+  colspan : 좌 , 우를 병합 (열병합) -->
+</table>
+
+<table border="1">
+    <!-- bgcolor : 원하는 색상 -->
+    <tr bgcolor="purple">
+        <th>이름</th>
+        <th colspan="2">성별/주소</th>
+        <!-- <th>주소</th> -->
+        <th>비고</th>
+    </tr>
+    <tr>
+        <td>문희진</td>
+        <td>여자</td>
+        <td>광주</td>
+        <td rowspan="4"></td>
+    </tr>
+    <tr>
+        <td>손유빈</td>
+        <td>여자</td>
+        <td>광주</td>
+        <!-- <td></td> -->
+        
+    </tr>
+    <tr>
+        <td>정치성</td>
+        <td>남자</td>
+        <td>광주</td>
+        <!-- <td></td> -->
+    </tr>
+    <tr>
+        <td>나통구</td>
+        <td>남자</td>
+        <td>광주</td>
+        <!-- <td></td> -->
+    </tr>
+   
+</table>
+
+</body>
+</html>

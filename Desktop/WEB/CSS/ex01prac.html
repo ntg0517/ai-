@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--  -->
+    <style>
+        /* 
+        CSS 적용하기
+        선택자 {}
+        태그 선택자 : 태그의 이름을 사용하는 방식 명시도- 1점
+        전체 선택자 : 사용기호 (*) 명시도- 0점
+        */
+        h1 {
+            color: blueviolet;
+
+        }
+
+        h2 {
+            color: bisque;
+            background-color: brown;
+        }
+
+        * {
+            color: red;
+        }
+
+        /* 클래스 선택자 : 사용기호 (.클래스속성의 값) 명시도- 10점
+        ex) .dinner 
+        값의 중복사용이 가능 , 즉 재 사용성이 높음 */
+        .dinner {
+            color: aquamarine;
+        }
+
+        /* 아이디 선택자 : 사용기호 (#아이디속성의 값) 명시도- 100점
+        값의 중복사용 불가능 -> 한 문서당 한개만 존재해야하는 요소들
+        ex) 로고 , 검색창 , 상단바 (고유디자인) */
+        #tuna {
+            /* !important 명시도- 최고점 */
+            color: black !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CSS 확인하기</h1>
+    <h2>CSS 적용하기</h2>
+    <h3>ggg</h3>
+    <!-- 아이디,클래스 선택자 적용 -->
+    <h1>CSS</h1>
+    <p>웹페이지를 꾸며주는 스타일 시트 언어</p>
+    <ul>
+        <li>CSS 기본구조</li>
+        <li>CSS 선택자</li>
+        <li>CSS 스타일</li>
+    </ul>
+
+    <h1 class="dinner">오늘 뭐먹지?</h1>
+    <ul>
+        <li class="dinner" id="salmon">연어</li>
+        <!-- 인라인 스타일 방식 명시도- 1000점=> 태그안에 -->
+        <li class="dinner" id="tuna" style="color: pink;">참치</li>
+        <li class="dinner" id="salad">샐러드</li>
+    </ul>
+</body>
+
+</html>

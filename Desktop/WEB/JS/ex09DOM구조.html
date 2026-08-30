@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul>
+        <li>김밥</li>
+        <li>라면</li>
+        <li>떡볶이</li>
+    </ul>
+
+    <p class="dom_p">DOM 구조</p>
+    <p class="dom_p">DOM 메소드</p>
+
+    <input type="text" name="prac" value="확인1">
+    <input type="text" name="prac" value="확인2">
+
+    <span id="span_id">본문내용 확인</span>
+    <script>
+        //id값을 통해서 요소를 접근
+       let span_id= document.getElementById('spane_id')
+       console.log(span_id)
+       
+       // class값을 통해서 요소를 접근
+       //HTML  -> 유사배울형태 -> 데이가 하나만 있더라도 인덱스를 통해서 접그]
+       let dom_p=document.getElementsByClassName(' dom_p')
+       console.log(dom_p[0])
+
+       // Tag의 이름을 S해서 요소를 접근
+       let get_li=document.getElementsByTagName('li')
+       console.log(get_li[0].innerText)
+       
+        // name값을 통해서 요소를 접근
+        // NodeList-> 유사배열 형태
+        let input_name=document.getElementsByName('prac')
+        console.log(input_name[1].value)
+
+        //유사배열 -> 배열데이터를 반복문으로 처리
+        for(let i=0;i<input_name.length;i++){
+            console.log(input_name[i].value)
+        }
+        // 선택자를 통해서 접근
+        let span_id2 = document.querySelector('#span_id')
+        console.log(span_id2.innerText)
+
+        //선택자 -> 태그 선택자 (태그 이름)
+        //  NodeList -> 유사배열 형태
+        let li_list=document.querySelectorAll('li')
+        console.log(li_list)
+    </script>
+</body>
+</html>

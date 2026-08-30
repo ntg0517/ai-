@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,th,td{border: 1px solid black;}
+    </style>
+</head>
+<body>
+    <button>순위보기</button>
+    <br><br>
+    <!-- 데이터가 출력될 공간 -->
+     <div>
+        
+     </div>
+     <script>
+        // 버튼요소의 정보를 가지고오기
+        let btn=document.getElementsByTagName('button')[0]
+        console.log(btn)
+        btn.addEventListener('click',()=>{
+            let date=prompt('날짜를 입력하세요.','YYYYMMDD')
+            let movieUrl=`https://kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json?key=bd8d64141296b6503e595a784d742755&targetDt=${date}`
+            // fetch : js에서 내장되어 있고 , 따로 설치할 필요 x
+            // fetch사용시 url적용해줘야함 , 응답데이터를 json형태로 변환처리
+            fetch(movieUrl)     
+            // promise구조 (약속된 구조 .then(()=>{})->응답데이터 라고 칭함)
+            .then((res)=>res.json())
+            .then((res)=>{
+                console.log(res.boxOfficeResult.dailyBoxOfficeList)
+                // movieList라는 변수 생성 후 -> 배열 데이터 담아보기
+                let movieList=res.boxOfficeResult.dailyBoxOfficeList
+                // 최종 형태는 테이블 형태로 출력
+                // 테이블형태를 제작 -> 첫번째 줄은 직접 작성
+                // 1~10배열데이터->반복문처리
+                // 태그와 텍스트를 동시에 적용 -> innerHTML
+                // div태그에 완성된 표를 출력
+                let table=''
+                table+=`<table>
+                            <tr>
+                                <th>순위</th>
+                                <th>영화명</th>
+                                <th>개봉일</th>
+                            </tr>`
+                for(let i=0;i<movieList.length;i++){
+                    table+=`
+                    <tr>
+                        <td>${movieList[i].rank}</td>
+                        <td>${movieList[i].movieNm}</td>
+                        <td>${movieList[i].openDt}</td>
+                    </tr>`
+
+                }table +=`</table>`
+               let movieDiv= document.getElementsByTagName('div')[0]  
+               movieDiv.innerHTML=table         
+            })
+            // 에러 발생시 처리
+            .catch((error)=>{console.error(error)})
+        })
+     </script>
+</body>
+</html>

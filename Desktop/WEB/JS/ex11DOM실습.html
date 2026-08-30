@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>클릭 한번 해볼까요?</h1>
+    <button onclick="mkH1()">h1태그 생성</button> 
+    <button onclick="mkA()">a태그 생성</button>
+    <button onclick="mkUl()">ul태그 생성</button> 
+    <!-- div는 생성한 태그를 누적할 공간-->
+    <div id="divTag"></div>
+    <script>
+        // 1. 3개의 함수 선언부 생성하기
+        // 2. 내용을 누적해줄 공간인 div요소 접근하기
+        // 3. 요소 변경 시, 태그 + 텍스트 같이 적용하기 (innerHTML)
+        // 4. 데이터를 누적할 때 -> +=
+        let divTag=document.getElementById('divTag')
+        const mkH1=()=>{ divTag.innerHTML+=mkH1.innerHTML}
+        mkH1.innerHTML='<h1>DOM 활용하기!</h1>'
+        const mkA=()=>{ divTag.innerHTML+=mkA.innerHTML}
+        mkA.innerHTML='<a href="http://www.google.com">Google로 이동!</a>'
+        const mkUl=()=>{ divTag.innerHTML+=mkUl.innerHTML}
+        mkUl.innerHTML='<ul><li>HTML</li><li>CSS</li><li>JS</li></ul>'
+
+    </script>
+</body>
+</html>

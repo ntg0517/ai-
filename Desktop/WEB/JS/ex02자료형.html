@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 자료형 - 숫자형
+        // 정수 : 0,1,2,-1
+        // 실수 : 3.13,2.53
+        let num1=2
+        let num2=5.33
+        console.log(num1,num2)
+        // 자료형 - 문자열
+        // "" , ''
+        let str1="JavaScript"
+        let str2='htmlcss'
+        console.log(str1,str2)
+        // 자료형 - 논리형(Boolean)
+        // 참,거짓
+        let login=true
+        let logout=false
+        console.log(login,logout)
+        // 자료형 - undefined,null
+        // undefiend : 데이터의 자료형, 값 모두 없는 경우에 표현
+        // null : 의도적으로 비움을 명시할 때 사용(자료형이 객체타입)
+        let empty;
+        let isNull=null
+        console.log(empty,isNull)
+        // typeof : 자료형의 타입을 확인할 수 있다.
+        console.log(typeof(isNull),typeof(empty))
+        // 자료형 - 배열[]
+        // 여러개의 데이터를 하나의 공간에 저장하는 형태
+        let array=[1,2,3]
+        console.log(array)
+        // 자료형 - 객체
+        // 여러 자료형의 데이터를 하나로 묶어 저장하는 형태
+        // key : value 형태를 유지
+        let obj={
+                name:'park',
+                age:20
+        }
+        console.log(obj)
+        // 자동 형 변환
+        console.log(10+'10')
+        // 강제 형 변환
+        // 숫자형 - Numver , 정수형 - parseInt(),실수형 - parseFloat()
+        console.log(10+Number('10'))
+        console.log(10+parseInt('10.5'))
+        console.log(10+parseFloat('10.5'))
+        // 문자열로 강제 형변환
+        //String()
+        // 숫자형 데이터가 담긴 변수.toString()
+        // 숫자형 데이터가 담긴 변수.toFixed(소수점 자리수만큼 표현)
+        let strnum=10
+        console.log(typeof(String(strnum)))
+        let strnum1=15
+        console.log(strnum1.toString())
+        let strnum2=3.14056
+        console.log(strnum2.toFixed(4)) // 반올림 (n)번째 짜리까지
+        // 형 변환 실습
+        let a=prompt('첫 번째 숫자를 입력하세요')
+        let b=prompt('두 번째 숫자를 입력하세요')
+        console.log('두 숫자를 더한 결과:', a+b)
+        console.log('두 숫자를 더한 결과:', Number(a)+Number(b))
+
+    </script>
+</body>
+</html>

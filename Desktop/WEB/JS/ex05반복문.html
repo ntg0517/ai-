@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // while문 
+        // 조건식에 제한이 있을때
+        let num=1
+        while(num<11){
+            console.log('while 반복문')
+            num+=1
+        }
+        // 조건식에 제한이 없을때
+        let num1=1
+        while(true){
+            console.log(num1)
+            num1++
+
+            if(num1===11){
+                console.log('프로그램 종료')
+                break
+            }
+        }
+        // while문 실습
+        // 숫자 누적을 하기 위해서 -> 0에 누적(복합대입 연산자 사용해보기)
+        // while문 안에 조건문을 사용 -> if~else절 사용
+       let sum=0
+        while(true){
+            
+            let num2 =parseInt(prompt('숫자를 입력하세요'))
+            
+            if (num2!==0){
+                sum+=num2
+                console.log('더한결과:', sum )
+                
+                
+            }
+            else{
+                console.log('최종결과:',sum)
+                console.log('프로그램을 종료합니다.')
+                break
+            }
+        }
+        //for문
+        // 1. 초기화 2. 조건식 3. 작업 후 처리
+        for(let i=1;i<=3;i++)
+        {console.log(i)}
+
+        //for문 예제
+        //100~1까지 출력
+       // for(let i=100;i>0;i--)
+        //{console.log(i)}
+
+        let evenSum=0;
+        let oddSum=0;
+        let even= '';
+        let odd= '';
+
+        for(let i=1;i<21;i++){
+          
+            if (i%2===0)
+            { 
+            even+= i + ' '
+            evenSum+=i
+            }
+            else{
+            odd+= i + ' '
+            oddSum+=i
+            }}
+        console.log(`${even} 의 합:${evenSum}` );
+        console.log(`${odd} 의 합:${oddSum}` )
+
+    </script>
+</body>
+</html>

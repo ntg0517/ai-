@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function키워드 사용 함수, 화살표 함수
+
+        // 함수의 선언부 -> 선언부에 들어가는 데이터 (매개변수)
+        function greet(){
+            console.log('JS function 함수 사용')
+        }
+        // 함수의 호출부 -> 호출부에 들어가는 데이터 (인자)
+        greet()
+        greet()
+        greet()
+
+        // 함수 사용시 => 매개변수 , 인자(인수)
+        // 매개변수 이름은 원하는 형태로 지정이 가능 -> 인자와 관련된 이름을 지정하는걸 선호
+        function greet_name(name){console.log(`오늘 메뉴는 ${name}`)}
+
+        greet_name('오라봉')
+
+        // 매개변수, 인자 사용시 복수개 처리 가능
+        function sum(num1,num2){ 
+            console.log(`${num1}과${num2}의 합은 : ${num1+num2}`)
+        }
+        sum(4, 8)
+
+        // return키워드 활용 함수 만들기
+        function sum2(num3, num4){
+            return num3+num4
+        }
+        console.log(sum2(3, 10))
+
+        // 화살표 함수
+        // 변수에 함수를 할당 -> 화살표 키워드를 만들어서 처리
+        const func2=()=> {
+            console.log('화살표함수 사용')
+        }       
+        func2()
+
+        //화살표 함수 직접 만들어보기 함수명은 원하는 대로
+        // 매개변수 , 인자 활용
+        const tong=(a,b,c)=>{
+            console.log(`누가 통구여 : ${a} ${b}`)
+            console.log(`${c}`)
+
+        }
+        tong('내가','통구여','니들이 통구여?')
+        //매개변수가 1개일 경우 소괄호 생략 가능
+        // {} 안의 하나의 문장이며, 반환해야 하는 값인 경우 -> return 키워드 , {} 생략가능
+        const func5=name=>`내가 바로 ${name}`
+            //console.log(`${name}`)
+            
+        
+        console.log(func5('이야야'))
+        
+    </script>
+</body>
+</html>
